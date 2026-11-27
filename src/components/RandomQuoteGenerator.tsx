@@ -103,7 +103,7 @@ export default function RandomQuoteGenerator({ quotes = QUOTES_DATA }: RandomQuo
   return (
     <section
       id="pengingat"
-      className="py-10 sm:py-16 md:py-20 lg:py-24 bg-transparent border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden"
+      className="py-10 sm:py-16 md:py-20 lg:py-24 bg-transparent border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
     >
       <span id="pengingat-acak" className="sr-only" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -139,8 +139,9 @@ export default function RandomQuoteGenerator({ quotes = QUOTES_DATA }: RandomQuo
             />
           </button>
 
-          <p className="text-[11px] text-[#7A6F64]/70 dark:text-[#A89F94]/70 mt-2 font-sans">
-            Telah diambil {shuffleCount} kali sesi hening
+          <p className="text-[11px] text-[#7A6F64]/70 dark:text-[#A89F94]/70 mt-2 font-sans flex items-center justify-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8E9B8E] animate-pulse shrink-0" />
+            <span>Telah diambil {shuffleCount} kali sesi hening</span>
           </p>
         </div>
 

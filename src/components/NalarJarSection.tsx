@@ -216,7 +216,7 @@ export default function NalarJarSection() {
   return (
     <section
       id="toples-nalar"
-      className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden"
+      className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
     >
       {/* Header Bagian Toples Nalar */}
       <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">

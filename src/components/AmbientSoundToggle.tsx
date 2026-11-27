@@ -495,7 +495,7 @@ export default function AmbientSoundToggle() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-30">
+    <div className="fixed bottom-4 left-4 bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-30">
       <button
         onClick={handleToggle}
         aria-pressed={isPlaying}
@@ -509,10 +509,10 @@ export default function AmbientSoundToggle() {
             ? "Klik untuk mematikan alunan instrumen"
             : "Dengarkan alunan instrumen syahdu untuk menemani membaca & menata nalar"
         }
-        className={`group h-11 min-h-[44px] flex items-center gap-2 px-4 rounded-full border transition-all duration-300 shadow-card hover:shadow-floating active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C8A98E]/50 select-none ${
+        className={`group h-11 min-h-[44px] flex items-center gap-2 px-4 rounded-full border transition-all duration-300 shadow-card hover:shadow-floating active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#C8A98E]/50 select-none backdrop-blur-md ${
           isPlaying
-            ? "bg-gradient-to-r from-[#D4B59D] via-[#C8A98E] to-[#B9967A] border-[#C8A98E] text-[#FAF7F2] shadow-soft"
-            : "bg-gradient-to-r from-[#FAF7F2] to-[#F3EDE2] dark:from-[#26221F] dark:to-[#1C1917] border-[#E5DDD0] dark:border-[#3A332E] text-[#3E362E] dark:text-[#EDE6DC] hover:border-[#C8A98E] dark:hover:border-[#C8A98E] hover:text-[#C8A98E] dark:hover:text-[#C8A98E]"
+            ? "bg-gradient-to-r from-[#D4B59D]/95 via-[#C8A98E]/95 to-[#B9967A]/95 border-[#C8A98E] text-[#FAF7F2] shadow-soft"
+            : "bg-gradient-to-r from-[#FAF7F2]/90 to-[#F3EDE2]/90 dark:from-[#26221F]/90 dark:to-[#1C1917]/90 border-[#E5DDD0] dark:border-[#3A332E] text-[#3E362E] dark:text-[#EDE6DC] hover:border-[#C8A98E] dark:hover:border-[#C8A98E] hover:text-[#C8A98E] dark:hover:text-[#C8A98E]"
         }`}
       >
         {isPlaying ? (

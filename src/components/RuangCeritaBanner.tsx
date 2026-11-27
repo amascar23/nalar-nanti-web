@@ -8,7 +8,7 @@ export default function RuangCeritaBanner() {
   return (
     <section
       id="ruang-cerita"
-      className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden"
+      className="py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto border-t border-[#E5DDD0]/60 dark:border-[#3A332E]/60 relative overflow-hidden scroll-mt-20 sm:scroll-mt-24"
     >
       <div className="bg-gradient-to-br from-[#FAF7F2] via-[#F3EDE2] to-[#EAE1D3] dark:from-[#26221F] dark:via-[#221E1B] dark:to-[#1C1917] border border-[#E5DDD0] dark:border-[#3A332E] ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_12px_36px_-10px_rgba(200,169,142,0.20)] dark:shadow-none relative text-center">
         {/* Dekorasi Aksen Lingkaran Halus di Sudut */}

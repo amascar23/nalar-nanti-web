@@ -40,6 +40,7 @@ export default function HeroSection({ quotes = QUOTES_DATA }: HeroSectionProps) 
   // Ambil kutipan-kutipan yang ditandai isFeatured: true
   const featuredQuotes = quoteList.filter((q) => q.isFeatured);
   const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isEnvelopeModalOpen, setIsEnvelopeModalOpen] = useState(false);
@@ -77,16 +78,20 @@ export default function HeroSection({ quotes = QUOTES_DATA }: HeroSectionProps) 
   };
 
   const handleNextFeatured = () => {
-    if (featuredQuotes.length > 1) {
-      setActiveFeaturedIndex((prev) => (prev + 1) % featuredQuotes.length);
-      setIsCopied(false);
+    if (featuredQuotes.length > 1 && !isTransitioning) {
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setActiveFeaturedIndex((prev) => (prev + 1) % featuredQuotes.length);
+        setIsCopied(false);
+        setIsTransitioning(false);
+      }, 160);
     }
   };
 
   return (
     <section
       id="beranda"
-      className="relative pt-20 pb-10 sm:pt-32 sm:pb-16 md:pt-36 md:pb-24 lg:pb-28 overflow-hidden bg-transparent"
+      className="relative pt-20 pb-10 sm:pt-32 sm:pb-16 md:pt-36 md:pb-24 lg:pb-28 overflow-hidden bg-transparent scroll-mt-20 sm:scroll-mt-24"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Area Teks Hero */}
@@ -169,28 +174,37 @@ export default function HeroSection({ quotes = QUOTES_DATA }: HeroSectionProps) 
               )}
             </div>
 
-            {/* Kutipan Utama dengan Font Lora */}
-            <div className="relative mb-4 sm:mb-5">
-              <QuoteIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8A98E]/40 absolute -top-2 -left-1 sm:-left-2 -z-0" />
-              <blockquote
-                suppressHydrationWarning
-                className="font-serif italic text-[16px] sm:text-[18px] leading-[1.8] text-[#3E362E] dark:text-[#EDE6DC] relative z-10 pl-2"
-              >
-                “{currentQuote.quote}”
-              </blockquote>
-            </div>
+            {/* Kutipan Utama & Catatan Refleksi dengan Transisi Halus */}
+            <div
+              className={`transition-all duration-300 ${
+                isTransitioning
+                  ? "opacity-25 scale-[0.99] blur-[0.5px]"
+                  : "opacity-100 scale-100 blur-0"
+              }`}
+            >
+              {/* Kutipan Utama dengan Font Lora */}
+              <div className="relative mb-4 sm:mb-5">
+                <QuoteIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8A98E]/40 absolute -top-2 -left-1 sm:-left-2 -z-0" />
+                <blockquote
+                  suppressHydrationWarning
+                  className="font-serif italic text-[16px] sm:text-[18px] leading-[1.8] text-[#3E362E] dark:text-[#EDE6DC] relative z-10 pl-2"
+                >
+                  “{currentQuote.quote}”
+                </blockquote>
+              </div>
 
-            {/* Catatan Refleksi */}
-            <div className="bg-gradient-to-br from-white/70 to-[#FAF7F2]/60 dark:from-[#1E1B18]/70 dark:to-[#141210]/60 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-[#E5DDD0]/70 dark:border-[#3A332E] mb-5">
-              <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8E9B8E] font-semibold mb-1">
-                Renungan Singkat
-              </p>
-              <p
-                suppressHydrationWarning
-                className="font-sans text-xs sm:text-sm text-[#6E5D4F] dark:text-[#A89F94] leading-relaxed"
-              >
-                {currentQuote.reflection}
-              </p>
+              {/* Catatan Refleksi */}
+              <div className="bg-gradient-to-br from-white/70 to-[#FAF7F2]/60 dark:from-[#1E1B18]/70 dark:to-[#141210]/60 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-[#E5DDD0]/70 dark:border-[#3A332E] mb-5">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#8E9B8E] font-semibold mb-1">
+                  Renungan Singkat
+                </p>
+                <p
+                  suppressHydrationWarning
+                  className="font-sans text-xs sm:text-sm text-[#6E5D4F] dark:text-[#A89F94] leading-relaxed"
+                >
+                  {currentQuote.reflection}
+                </p>
+              </div>
             </div>
 
             {/* Bagian Bawah: Sumber Penulis & Lima Tombol Ikon */}

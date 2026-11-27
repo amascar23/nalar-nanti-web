@@ -13,7 +13,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-b from-[#F3EDE2] via-[#EFE8DC] to-[#EAE1D3] dark:from-[#1E1B18] dark:via-[#1A1715] dark:to-[#161412] border-t border-[#E5DDD0] dark:border-[#3A332E] pt-14 sm:pt-20 pb-36 sm:pb-24 lg:pb-28 text-[#7A6F64] dark:text-[#A89F94]">
+    <footer className="bg-gradient-to-b from-[#F3EDE2] via-[#EFE8DC] to-[#EAE1D3] dark:from-[#1E1B18] dark:via-[#1A1715] dark:to-[#161412] border-t border-[#E5DDD0] dark:border-[#3A332E] pt-14 sm:pt-20 pb-44 sm:pb-32 lg:pb-28 pb-[max(11rem,calc(env(safe-area-inset-bottom)+9rem))] text-[#7A6F64] dark:text-[#A89F94]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Brand Info & Socials */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-[#E5DDD0] dark:border-[#3A332E]">
@@ -76,35 +76,44 @@ export default function Footer() {
         </div>
 
         {/* Navigasi Footer & Tautan Penting */}
-        <div className="py-6 border-b border-[#E5DDD0]/70 dark:border-[#3A332E] flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-[#7A6F64] dark:text-[#A89F94]">
-          <Link href="/#beranda" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+        <div className="py-6 border-b border-[#E5DDD0]/70 dark:border-[#3A332E] flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-2 text-xs text-[#7A6F64] dark:text-[#A89F94]">
+          <Link href="/#beranda" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Beranda
           </Link>
-          <Link href="/#suasana-hati" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/#suasana-hati" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Suasana Hati
           </Link>
-          <Link href="/#pengingat" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/#pengingat" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Pengingat Acak
           </Link>
-          <Link href="/koleksi" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/koleksi" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Koleksi Nalar
           </Link>
-          <Link href="/#toples-nalar" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/#toples-nalar" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Toples Nalar
           </Link>
-          <Link href="/racik" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/racik" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Racik Kartu
           </Link>
-          <Link href="/ruang-cerita" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/ruang-cerita" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Ruang Cerita
           </Link>
-          <Link href="/#ruang-jeda" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/#ruang-jeda" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Ruang Jeda
           </Link>
-          <Link href="/#tentang" className="hover:text-[#3E362E] dark:hover:text-[#EDE6DC] transition-colors whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/#tentang" className="px-2 py-1 rounded-lg hover:text-[#3E362E] dark:hover:text-[#EDE6DC] hover:bg-white/50 dark:hover:bg-white/5 transition-all whitespace-nowrap">
             Tentang Kami
           </Link>
-          <Link href="/privasi" className="text-[#886950] dark:text-[#C8A98E] font-medium hover:underline whitespace-nowrap">
+          <span className="text-[#E5DDD0] dark:text-[#3A332E] select-none hidden sm:inline">•</span>
+          <Link href="/privasi" className="px-2 py-1 rounded-lg text-[#886950] dark:text-[#C8A98E] font-medium hover:underline whitespace-nowrap">
             Kebijakan Privasi
           </Link>
         </div>
